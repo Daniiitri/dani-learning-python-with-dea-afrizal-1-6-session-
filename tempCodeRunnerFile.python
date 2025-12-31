@@ -1,0 +1,66 @@
+# Daftar motor yang tersedia untuk disewa
+motor_list = [
+    {'id_motor': 1, 'merek': 'Yamaha', 'tipe': 'NMAX', 'status': 'tersedia'},
+    {'id_motor': 2, 'merek': 'Honda', 'tipe': 'CBR', 'status': 'tersedia'},
+    {'id_motor': 3, 'merek': 'Suzuki', 'tipe': 'GSX', 'status': 'tersedia'},
+]
+
+# Fungsi untuk menampilkan daftar motor
+def tampilkan_motor():
+    print("Daftar Motor:")
+    for motor in motor_list:
+        print(f"ID: {motor['id_motor']}, Merek: {motor['merek']}, Tipe: {motor['tipe']}, Status: {motor['status']}")
+
+# Fungsi untuk menyewa motor
+def sewa_motor(id_motor):
+    for motor in motor_list:
+        if motor['id_motor'] == id_motor:
+            if motor['status'] == 'tersedia':
+                motor['status'] = 'disewa'
+                print(f"Motor {motor['merek']} {motor['tipe']} berhasil disewa.")
+                return
+            else:
+                print("Motor sudah disewa.")
+                return
+    print("Motor tidak ditemukan.")
+
+# Fungsi untuk mengembalikan motor
+def kembalikan_motor(id_motor):
+    for motor in motor_list:
+        if motor['id_motor'] == id_motor:
+            if motor['status'] == 'disewa':
+                motor['status'] = 'tersedia'
+                print(f"Motor {motor['merek']} {motor['tipe']} berhasil dikembalikan.")
+                return
+            else:
+                print("Motor tidak dalam status disewa.")
+                return
+    print("Motor tidak ditemukan.")
+
+# Menu utama
+def menu():
+    while True:
+        print("\n=== Sistem Rental Motor ===")
+        print("1. Tampilkan Daftar Motor")
+        print("2. Sewa Motor")
+        print("3. Kembalikan Motor")
+        print("4. Keluar")
+        
+        pilihan = input("Pilih menu (1-4): ")
+        
+        if pilihan == '1':
+            tampilkan_motor()
+        elif pilihan == '2':
+            id_motor = int(input("Masukkan ID motor yang ingin disewa: "))
+            sewa_motor(id_motor)
+        elif pilihan == '3':
+            id_motor = int(input("Masukkan ID motor yang ingin dikembalikan: "))
+            kembalikan_motor(id_motor)
+        elif pilihan == '4':
+            print("Terima kasih! Sampai jumpa.")
+            break
+        else:
+            print("Pilihan tidak valid. Silakan coba lagi.")
+
+# Menjalankan menu
+menu()
